@@ -1,0 +1,298 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================== CSS DESIGN TOKENS ===================== */
+:root {
+  --bg-void: #050508;
+  --bg-surface: #0d0d14;
+  --bg-elevated: #13131f;
+  --border: #1e1e30;
+  --text-primary: #e8e8f0;
+  --text-muted: #6b6b8a;
+  --accent-nebula: #7c3aed;
+  --accent-star: #a78bfa;
+  --accent-aurora: #06b6d4;
+  --accent-supernova: #f59e0b;
+
+  --font-syne: 'Syne', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ===================== BASE STYLES ===================== */
+@layer base {
+  * {
+    @apply border-[#1e1e30];
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-void text-[#e8e8f0] font-body;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  code, pre, kbd {
+    @apply font-mono;
+  }
+
+  ::selection {
+    background: rgba(124, 58, 237, 0.3);
+    color: #a78bfa;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-void);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e1e30;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7c3aed;
+  }
+}
+
+/* ===================== UTILITY CLASSES ===================== */
+@layer utilities {
+  /* Glassmorphism surfaces */
+  .glass {
+    background: rgba(13, 13, 20, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(30, 30, 48, 0.6);
+  }
+
+  .glass-elevated {
+    background: rgba(19, 19, 31, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(30, 30, 48, 0.8);
+  }
+
+  /* Gradient text */
+  .text-gradient-nebula {
+    background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-aurora {
+    background: linear-gradient(90deg, #06b6d4 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-supernova {
+    background: linear-gradient(90deg, #f59e0b 0%, #ef4444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow borders */
+  .border-nebula-glow {
+    border: 1px solid rgba(124, 58, 237, 0.4);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.1);
+  }
+
+  .border-aurora-glow {
+    border: 1px solid rgba(6, 182, 212, 0.4);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+  }
+
+  /* Aurora animated border */
+  .aurora-border {
+    border: 1px solid transparent;
+    animation: aurora-border 4s ease infinite alternate;
+  }
+
+  /* Hover nebula card */
+  .card-nebula {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  }
+  .card-nebula:hover {
+    box-shadow: 0 0 40px rgba(124, 58, 237, 0.15);
+    border-color: rgba(124, 58, 237, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Page transition wrapper */
+  .page-enter {
+    animation: fade-in 0.4s ease-out, slide-up 0.4s ease-out;
+  }
+}
+
+/* ===================== STARFIELD CANVAS ===================== */
+.starfield-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ===================== PROSE STYLES FOR POST CONTENT ===================== */
+.prose-space {
+  @apply text-[#e8e8f0] leading-relaxed;
+}
+
+.prose-space h1 { @apply font-display text-4xl font-bold mb-6 mt-10 text-[#e8e8f0]; }
+.prose-space h2 { @apply font-display text-3xl font-semibold mb-4 mt-8 text-[#e8e8f0]; }
+.prose-space h3 { @apply font-display text-2xl font-semibold mb-3 mt-6 text-[#e8e8f0]; }
+.prose-space h4 { @apply font-display text-xl font-medium mb-2 mt-4 text-[#e8e8f0]; }
+.prose-space p { @apply mb-4 text-[#c8c8d8] leading-8; }
+.prose-space a { @apply text-aurora underline decoration-dotted hover:text-star transition-colors; }
+.prose-space strong { @apply text-[#e8e8f0] font-semibold; }
+.prose-space em { @apply text-[#c8c8d8] italic; }
+.prose-space blockquote {
+  @apply border-l-2 border-nebula pl-4 my-4 italic text-[#9090aa];
+}
+.prose-space ul { @apply list-disc list-inside mb-4 space-y-1 text-[#c8c8d8]; }
+.prose-space ol { @apply list-decimal list-inside mb-4 space-y-1 text-[#c8c8d8]; }
+.prose-space li { @apply leading-7; }
+.prose-space code {
+  @apply font-mono text-sm bg-[#13131f] text-aurora px-1.5 py-0.5 rounded;
+}
+.prose-space pre {
+  @apply bg-[#0a0a10] border border-[#1e1e30] rounded-xl p-4 mb-4 overflow-x-auto;
+}
+.prose-space pre code {
+  @apply text-[#e8e8f0] bg-transparent p-0;
+}
+.prose-space img { @apply rounded-xl my-6 w-full; }
+.prose-space hr { @apply border-[#1e1e30] my-8; }
+.prose-space table { @apply w-full border-collapse mb-6; }
+.prose-space th {
+  @apply bg-[#0d0d14] text-[#e8e8f0] font-semibold px-4 py-2 text-left border border-[#1e1e30];
+}
+.prose-space td { @apply px-4 py-2 border border-[#1e1e30] text-[#c8c8d8]; }
+
+/* ===================== TIPTAP EDITOR ===================== */
+
+/* Placeholder */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #2a2a3c;
+  pointer-events: none;
+  height: 0;
+  font-style: italic;
+}
+
+/* Tiptap code blocks */
+.tiptap pre {
+  @apply bg-[#0a0a10] border border-[#1e1e30] rounded-xl p-4 mb-4 overflow-x-auto;
+  font-family: 'JetBrains Mono', monospace;
+}
+.tiptap pre code {
+  @apply text-sm text-[#e8e8f0] bg-transparent p-0;
+}
+
+/* Tiptap highlight */
+mark {
+  background-color: rgba(124, 58, 237, 0.25);
+  color: #e8e8f0;
+  padding: 0.1em 0.2em;
+  border-radius: 3px;
+}
+
+/* Tiptap table */
+.tiptap table {
+  @apply border-collapse w-full my-4;
+}
+.tiptap th {
+  @apply bg-[#0d0d14] text-[#e8e8f0] font-semibold px-3 py-2 text-left border border-[#1e1e30] text-sm;
+}
+.tiptap td {
+  @apply px-3 py-2 border border-[#1e1e30] text-[#c8c8d8] text-sm;
+}
+.tiptap .selectedCell:after {
+  background: rgba(124, 58, 237, 0.15);
+  content: '';
+  left: 0; right: 0; top: 0; bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+.tiptap .column-resize-handle {
+  background-color: #7c3aed;
+  bottom: -2px;
+  pointer-events: none;
+  position: absolute;
+  right: -2px;
+  top: 0;
+  width: 4px;
+}
+
+/* Tiptap YouTube embed */
+.tiptap .youtube-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  my: 1rem;
+}
+.tiptap .youtube-wrapper iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border-radius: 12px;
+}
+
+/* Tiptap image */
+.tiptap img {
+  @apply rounded-xl my-4 max-w-full;
+  cursor: default;
+}
+.tiptap img.ProseMirror-selectednode {
+  outline: 2px solid #7c3aed;
+}
+
+/* Focus */
+.ProseMirror:focus {
+  outline: none;
+}
+
+/* Blocky hr */
+.tiptap hr {
+  @apply border-[#1e1e30] my-8;
+}
+
+/* Task list */
+.tiptap ul[data-type='taskList'] {
+  list-style: none;
+  padding: 0;
+}
+.tiptap ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.tiptap ul[data-type='taskList'] li input[type='checkbox'] {
+  accent-color: #7c3aed;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  cursor: pointer;
+}
